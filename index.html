@@ -1,0 +1,243 @@
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #1a2a4a; }
+  .nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.97); border-bottom: 1px solid #e0e6ef; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; height: 64px; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo svg { width: 36px; height: 36px; }
+  .nav-logo span { font-size: 20px; font-weight: 700; color: #1a4070; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { text-decoration: none; color: #1a2a4a; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: #1a6ebb; }
+  .nav-cta { background: #1a4070; color: #fff; border: none; padding: 10px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .nav-cta:hover { background: #1a6ebb; }
+
+  .hero { position: relative; min-height: 580px; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background-image: url('https://ci3.googleusercontent.com/mail-img-att/AGAZnRqRbT_Wq0N6RsaJQLSorEMC1cIvFssYWKJJ1j8Qa4h4AMERqcLrPbP8ti_k59huaw2_n1Igj7UxX_gXJAYjRQQ7bSczn3j7AhepoXq6nJCBevU-aBEYc8wG43hq_DP9B3hghf2-Chlg41izoDXZpEXfWBKIbXmMOdRgdX62kArHCcy0y9ZSgQlbiKlO--HO1OYClYYnk7aDNwuL5ozcRgLrUjpqBJTzTPHZZUdUjsZAAkqg7JgabgjTZXZAl639OtEFv3rnhGg3qRXtU8VD32mV8J9bL1T857GZtWadqTaiKpyRtDYtJdtHMkpwelL7MxkYyBlg2p9DkrELgzTrUnOjG6zss0rdK61o_v1uMBriQd6NI40iOGphQ1mGbNgDpYb_GahXjgy41o2ocN6Tap2TVkBIrJGeIGcHm1oiW8Lma9-zVRCt9XvE9qvWXkUXGO9KdNkRiF0ejnPIPWF4cqGD4Ong8vy3iKT_xKU5BwuiVBNrragmdD11jabfWcJZtV7jpIQVochulTXXi3sWWVx5Zm41wIKB_TqLQm760nuzUncVvgKWZVDEnvYxJPKNtdXw-0ithTO70SJMlMrVbrRtJQE00yMgiDwC0yPhv9FYAKZ2Eiy_yTRhhxd0zdmP1RnfiDvu01XinJKLtfcZ1_FRJ7xQIR8Hj1PJW6Y5-AGnhO4tctrfSBO_hFo6EaGvn7YesV04MraQm8r8Z-_cii0yKszEDokkFwJpfAh1mm9UeiGVpI8Fu1b7mZWTZFFYhRXbkPgy3_Fs96NCMSsVQ2oHk5l4r3yOfMNKPlRp_ztyG_q8r9FlVNfRC-56yme6PMz1_iANN14T-dQIJDZBdWtGPcCvpj5y8VST5kEl-i2wrSpXYOIiG2v9dqvyTL7DVL4nEhfgMhRlnQqpL1UEkiv9MzJOKSTvzWTv90IoHcvQuOosA_9KCUIiSZnj0w0yZOEoWfZyNJjS2cOaqhAbxZQebzGHIL162N3Z2LSgw4C0ARa0o3h-p8yC34h184iP1ry93MB0_tIMx9ekqAYISGGM7GjTBX5ywfN9-lVwTMUNnlsPZc3p9u4RbKJ73IuvKeHvfP9J-eraqvhst8X_bQ=s0-l75-ft'); background-size: cover; background-position: center; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,20,50,0.82) 0%, rgba(10,20,50,0.45) 60%, rgba(10,20,50,0.1) 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 0 4rem; max-width: 700px; }
+  .hero-tag { display: inline-block; background: rgba(26,110,187,0.85); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .hero-title { font-size: 2.7rem; font-weight: 800; color: #fff; line-height: 1.18; margin-bottom: 1.2rem; }
+  .hero-title span { color: #5bc4ef; }
+  .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem; line-height: 1.6; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: #1a6ebb; color: #fff; border: none; padding: 13px 30px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-primary:hover { background: #155ba0; }
+  .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.7); padding: 11px 28px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color 0.2s; }
+  .btn-outline:hover { border-color: #fff; }
+
+  .stats { background: #1a4070; display: flex; justify-content: center; gap: 0; }
+  .stat { flex: 1; max-width: 220px; text-align: center; padding: 1.5rem 1rem; border-right: 1px solid rgba(255,255,255,0.12); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 2rem; font-weight: 800; color: #5bc4ef; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 4px; }
+
+  .section { padding: 5rem 4rem; }
+  .section-tag { font-size: 12px; font-weight: 700; color: #1a6ebb; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .section-title { font-size: 2rem; font-weight: 800; color: #1a2a4a; margin-bottom: 1rem; }
+  .section-sub { font-size: 1rem; color: #555; max-width: 600px; line-height: 1.7; margin-bottom: 3rem; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card { background: #f4f8fd; border-radius: 12px; padding: 2rem 1.5rem; border-left: 4px solid #1a6ebb; transition: box-shadow 0.2s, transform 0.2s; }
+  .service-card:hover { box-shadow: 0 8px 32px rgba(26,64,112,0.12); transform: translateY(-3px); }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; color: #1a2a4a; margin-bottom: 0.5rem; }
+  .service-card p { font-size: 0.92rem; color: #666; line-height: 1.6; }
+
+  .about { background: #f4f8fd; display: flex; align-items: center; gap: 4rem; padding: 5rem 4rem; }
+  .about-img { flex: 1; border-radius: 14px; overflow: hidden; min-height: 340px; }
+  .about-img img { width: 100%; height: 360px; object-fit: cover; border-radius: 14px; }
+  .about-text { flex: 1; }
+  .about-text .section-title { margin-bottom: 1rem; }
+  .about-text p { font-size: 0.98rem; color: #555; line-height: 1.8; margin-bottom: 1rem; }
+  .check-list { list-style: none; margin-bottom: 1.5rem; }
+  .check-list li { font-size: 0.95rem; color: #1a2a4a; padding: 5px 0; display: flex; align-items: center; gap: 10px; }
+  .check-list li::before { content: ''; display: inline-block; width: 18px; height: 18px; background: #1a6ebb; border-radius: 50%; flex-shrink: 0; }
+
+  .sectors { padding: 5rem 4rem; background: #fff; }
+  .sectors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .sector-card { border-radius: 10px; overflow: hidden; position: relative; min-height: 190px; cursor: pointer; }
+  .sector-card img { width: 100%; height: 190px; object-fit: cover; transition: transform 0.3s; }
+  .sector-card:hover img { transform: scale(1.05); }
+  .sector-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,20,50,0.82) 0%, rgba(10,20,50,0.1) 100%); display: flex; align-items: flex-end; padding: 1.2rem; }
+  .sector-overlay span { color: #fff; font-weight: 700; font-size: 1rem; }
+
+  .cta-section { background: linear-gradient(135deg, #1a4070 0%, #1a6ebb 100%); padding: 5rem 4rem; text-align: center; }
+  .cta-section h2 { font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
+  .cta-section p { font-size: 1.05rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem; }
+  .btn-white { background: #fff; color: #1a4070; border: none; padding: 14px 36px; border-radius: 6px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+  .btn-white:hover { background: #e8f2ff; }
+
+  .footer { background: #0e1e36; color: rgba(255,255,255,0.75); padding: 3rem 4rem 2rem; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.6); margin-top: 1rem; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; margin-bottom: 6px; transition: color 0.2s; }
+  .footer-col a:hover { color: #5bc4ef; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.4); }
+</style>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="36" rx="6" fill="#1a4070"/>
+      <polyline points="7,27 15,12 22,22 29,10" fill="none" stroke="#5bc4ef" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="26,10 29,10 29,13" fill="none" stroke="#5bc4ef" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>NOVITY</span>
+  </div>
+  <div class="nav-links">
+    <a href="#">Servicios</a>
+    <a href="#">Sectores</a>
+    <a href="#">Nosotros</a>
+    <a href="#">Casos de éxito</a>
+    <a href="#">Blog</a>
+    <a href="#">Contacto</a>
+  </div>
+  <button class="nav-cta">Hablar con un experto</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Consultoría · Ciberseguridad · Transformación Digital</span>
+    <h1 class="hero-title">Protegemos y <span>transformamos</span> tu negocio en el entorno digital</h1>
+    <p class="hero-sub">En Novity combinamos estrategia, tecnología y ciberseguridad avanzada para impulsar la innovación de tu empresa en un mundo cada vez más conectado.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Descubrir más</button>
+      <button class="btn-outline">Ver soluciones</button>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">+250</div><div class="stat-label">Proyectos completados</div></div>
+  <div class="stat"><div class="stat-num">+80</div><div class="stat-label">Clientes en todo el mundo</div></div>
+  <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Años de experiencia</div></div>
+  <div class="stat"><div class="stat-num">99%</div><div class="stat-label">Satisfacción de clientes</div></div>
+</div>
+
+<section class="section">
+  <div class="section-tag">Lo que hacemos</div>
+  <h2 class="section-title">Nuestros servicios</h2>
+  <p class="section-sub">Ofrecemos soluciones integrales de consultoría tecnológica y ciberseguridad para empresas que quieren liderar la transformación digital.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🔐</div>
+      <h3>Ciberseguridad avanzada</h3>
+      <p>Protección integral de activos digitales, auditorías de seguridad, gestión de vulnerabilidades y respuesta a incidentes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <h3>Cloud & Infraestructura</h3>
+      <p>Migración a la nube, arquitectura segura, optimización de costes y gestión de entornos híbridos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <h3>Inteligencia Artificial</h3>
+      <p>Implementación de soluciones de IA y machine learning aplicadas a procesos empresariales críticos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏗️</div>
+      <h3>Consultoría IT estratégica</h3>
+      <p>Acompañamiento en la definición de la estrategia tecnológica y hoja de ruta de transformación digital.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Gobierno del dato</h3>
+      <p>Estrategias de datos, analítica avanzada, cumplimiento normativo y privacidad (GDPR, ENS).</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <h3>SOC & Monitorización</h3>
+      <p>Centro de operaciones de seguridad 24/7, SIEM, detección de amenazas y respuesta automatizada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=700&q=80" alt="Equipo Novity" onerror="this.style.background='#1a4070';this.style.minHeight='360px'"/>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">Sobre nosotros</div>
+    <h2 class="section-title">Expertos en seguridad e innovación digital</h2>
+    <p>Somos un equipo de consultores especializados en ciberseguridad y desarrollo tecnológico con presencia internacional. Acompañamos a organizaciones en cada etapa de su transformación digital, garantizando la protección y el crecimiento sostenible de su negocio.</p>
+    <ul class="check-list">
+      <li>Equipo certificado en las principales tecnologías del sector</li>
+      <li>Metodologías ágiles y orientadas a resultados</li>
+      <li>Enfoque integral: estrategia, tecnología y personas</li>
+      <li>Presencia en Europa, América Latina y Norteamérica</li>
+    </ul>
+    <button class="btn-primary">Conocer el equipo</button>
+  </div>
+</section>
+
+<section class="sectors">
+  <div class="section-tag">Sectores</div>
+  <h2 class="section-title">Industrias en las que operamos</h2>
+  <p class="section-sub">Nuestras soluciones se adaptan a los retos específicos de cada industria, combinando el conocimiento sectorial con la excelencia técnica.</p>
+  <div class="sectors-grid">
+    <div class="sector-card">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=80" alt="Industria" onerror="this.style.background='#1a4070'"/>
+      <div class="sector-overlay"><span>Industria 4.0</span></div>
+    </div>
+    <div class="sector-card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&q=80" alt="Finanzas" onerror="this.style.background='#1a6ebb'"/>
+      <div class="sector-overlay"><span>Banca y Finanzas</span></div>
+    </div>
+    <div class="sector-card">
+      <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=400&q=80" alt="Salud" onerror="this.style.background='#1a4070'"/>
+      <div class="sector-overlay"><span>Salud & Farma</span></div>
+    </div>
+    <div class="sector-card">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80" alt="Gobierno" onerror="this.style.background='#1a6ebb'"/>
+      <div class="sector-overlay"><span>Sector Público</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>¿Listo para proteger y escalar tu negocio?</h2>
+  <p>Nuestros expertos están disponibles para ayudarte a diseñar la estrategia de ciberseguridad y transformación digital que necesitas.</p>
+  <button class="btn-white">Contactar ahora</button>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="6" fill="#1a6ebb"/><polyline points="7,27 15,12 22,22 29,10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26,10 29,10 29,13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="color:#fff;font-size:18px;font-weight:800;letter-spacing:1px;">NOVITY</span>
+      </div>
+      <p>Protegemos y transformamos tu negocio en el entorno digital. Consultoría de ciberseguridad y desarrollo tecnológico para empresas líderes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <a href="#">Ciberseguridad</a>
+      <a href="#">Cloud</a>
+      <a href="#">Inteligencia Artificial</a>
+      <a href="#">Consultoría IT</a>
+      <a href="#">SOC 24/7</a>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Equipo</a>
+      <a href="#">Casos de éxito</a>
+      <a href="#">Blog</a>
+      <a href="#">Trabaja con nosotros</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="#">info@novity.com</a>
+      <a href="#">+34 900 000 000</a>
+      <a href="#">Madrid, España</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Novity. Todos los derechos reservados.</span>
+    <span>Política de privacidad · Aviso legal · Cookies</span>
+  </div>
+</footer>
